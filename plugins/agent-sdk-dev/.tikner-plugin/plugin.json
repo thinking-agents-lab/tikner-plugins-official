@@ -1,0 +1,9 @@
+{
+  "name": "agent-sdk-dev",
+  "description": "Tikner Agent SDK Development Plugin",
+  "version": "1.0.1",
+  "author": {
+    "name": "Thinking Agents Lab",
+    "email": "support@thinkingagentslab.com"
+  }
+}
