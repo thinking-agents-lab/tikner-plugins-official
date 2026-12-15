@@ -11,12 +11,12 @@ name: Check MCP URLs
 on:
   pull_request:
     paths:
-      - 'plugins/**'
-      - 'external_plugins/**'
-      - '.github/scripts/plugin-dirs.sh'
-      - '.github/workflows/check-mcp-urls.yml'
+      - "plugins/**"
+      - "external_plugins/**"
+      - ".github/scripts/plugin-dirs.sh"
+      - ".github/workflows/check-mcp-urls.yml"
   schedule:
-    - cron: '0 6 * * *'
+    - cron: "0 6 * * *"
   workflow_dispatch:
 
 permissions:
