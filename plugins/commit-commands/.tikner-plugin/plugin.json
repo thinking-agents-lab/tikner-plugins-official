@@ -1,0 +1,9 @@
+{
+  "name": "commit-commands",
+  "description": "Streamline your git workflow with simple commands for committing, pushing, and creating pull requests",
+  "version": "1.0.1",
+  "author": {
+    "name": "Thinking Agents Lab, PCP",
+    "email": "support@thinkingagentslab.com"
+  }
+}
