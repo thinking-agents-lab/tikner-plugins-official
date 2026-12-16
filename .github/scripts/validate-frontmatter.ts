@@ -109,7 +109,7 @@ interface ValidationIssue {
 }
 
 function validateAgent(
-  frontmatter: Record<string, unknown>
+  frontmatter: Record<string, unknown>,
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
 
@@ -130,7 +130,7 @@ function validateAgent(
 }
 
 function validateSkill(
-  frontmatter: Record<string, unknown>
+  frontmatter: Record<string, unknown>,
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
 
@@ -145,7 +145,7 @@ function validateSkill(
 }
 
 function validateCommand(
-  frontmatter: Record<string, unknown>
+  frontmatter: Record<string, unknown>,
 ): ValidationIssue[] {
   const issues: ValidationIssue[] = [];
 
@@ -179,7 +179,7 @@ function detectFileType(filePath: string): FileType | null {
 // --- File discovery ---
 
 async function findMdFiles(
-  baseDir: string
+  baseDir: string,
 ): Promise<{ path: string; type: FileType }[]> {
   const results: { path: string; type: FileType }[] = [];
 
@@ -269,7 +269,7 @@ async function main() {
 
   console.log("---");
   console.log(
-    `Validated ${files.length} files: ${totalErrors} errors, ${totalWarnings} warnings`
+    `Validated ${files.length} files: ${totalErrors} errors, ${totalWarnings} warnings`,
   );
 
   if (totalErrors > 0) {
