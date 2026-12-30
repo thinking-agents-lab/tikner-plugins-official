@@ -6,7 +6,7 @@
       "-i",
       "--rm",
       "-e",
-      "TFE_TOKEN=${TFE_TOKEN}",
+      "TFE_TOKEN=${TFE_TOKEN:-}",
       "hashicorp/terraform-mcp-server:1.4.1"
     ]
   }
