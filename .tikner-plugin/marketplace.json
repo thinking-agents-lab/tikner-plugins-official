@@ -1,0 +1,84 @@
+{
+  "name": "tikner-plugins-official",
+  "owner": {
+    "name": "Thinking Agents Lab",
+    "email": "support@thinkingagentslab.com"
+  },
+  "metadata": {
+    "description": "Official plugins for Tikner Code, from Thinking Agents Lab and its partners"
+  },
+  "plugins": [
+    {
+      "name": "terraform",
+      "description": "The Terraform MCP Server provides seamless integration with Terraform ecosystem, enabling advanced automation and interaction capabilities for Infrastructure as Code (IaC) development.",
+      "author": {
+        "name": "HashiCorp"
+      },
+      "source": "./external_plugins/terraform",
+      "category": "infrastructure"
+    },
+    {
+      "name": "github",
+      "description": "Official GitHub MCP server for repository management. Create issues, manage pull requests, review code, search repositories, and interact with GitHub's full API directly from Tikner Code.",
+      "author": {
+        "name": "GitHub"
+      },
+      "source": "./external_plugins/github",
+      "category": "development"
+    },
+    {
+      "name": "gitlab",
+      "description": "GitLab DevOps platform integration. Manage repositories, merge requests, CI/CD pipelines, issues, and wikis. Full access to GitLab's comprehensive DevOps lifecycle tools.",
+      "author": {
+        "name": "GitLab"
+      },
+      "source": "./external_plugins/gitlab",
+      "category": "development"
+    },
+    {
+      "name": "linear",
+      "description": "Linear issue tracking integration. Create issues, manage projects, update statuses, search across workspaces, and streamline your software development workflow with Linear's modern issue tracker.",
+      "author": {
+        "name": "Linear"
+      },
+      "source": "./external_plugins/linear",
+      "category": "productivity"
+    },
+    {
+      "name": "asana",
+      "description": "Asana project management integration. Connects Tikner Code to Asana's V2 MCP server (https://mcp.asana.com/v2/mcp) to create and manage tasks, search projects, update assignments, and track progress. Requires a one-time setup of your own Asana OAuth app — run /asana-setup after installing.",
+      "author": {
+        "name": "Asana"
+      },
+      "source": "./external_plugins/asana",
+      "category": "productivity"
+    },
+    {
+      "name": "playwright",
+      "description": "Browser automation and end-to-end testing MCP server by Microsoft. Enables Tikner to interact with web pages, take screenshots, fill forms, click elements, and perform automated browser testing workflows.",
+      "author": {
+        "name": "Microsoft"
+      },
+      "source": "./external_plugins/playwright",
+      "category": "testing"
+    },
+    {
+      "name": "serena",
+      "description": "Semantic code analysis MCP server providing intelligent code understanding, refactoring suggestions, and codebase navigation through language server protocol integration.",
+      "author": {
+        "name": "Oraios"
+      },
+      "source": "./external_plugins/serena",
+      "category": "development"
+    },
+    {
+      "name": "firebase",
+      "description": "Google Firebase MCP integration. Manage Firestore databases, authentication, cloud functions, hosting, and storage. Build and manage your Firebase backend directly from your development workflow.",
+      "author": {
+        "name": "Google"
+      },
+      "source": "./external_plugins/firebase",
+      "category": "database"
+    }
+  ]
+}
