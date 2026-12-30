@@ -79,6 +79,15 @@
       },
       "source": "./external_plugins/firebase",
       "category": "database"
+    },
+    {
+      "name": "tikner-code-setup",
+      "description": "Looks at a repository and recommends the plugins, MCP servers, skills, hooks, TIKNER.md lines and settings that fit it. Read only.",
+      "author": {
+        "name": "Thinking Agents Lab"
+      },
+      "source": "./plugins/tikner-code-setup",
+      "category": "development"
     }
   ]
 }
