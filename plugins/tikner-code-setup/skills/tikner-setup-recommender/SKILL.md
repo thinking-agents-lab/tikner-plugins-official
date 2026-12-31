@@ -1,7 +1,7 @@
 ---
 name: tikner-setup-recommender
 description: Use when the user asks how to set up Tikner for a repository, what to add to it, or for recommendations ("set Tikner up for this repo", "what plugins should I install", "which hooks would help here", "what should TIKNER.md say", "recommend MCP servers for this project"). It looks at the repository (infrastructure code, clouds, pipelines, trackers, checks, the Tikner setup it already has) and recommends the few plugins, MCP servers, skills, hooks, TIKNER.md lines and settings that fit it. It only reads; it never changes a file.
-version: 1.0.0
+version: 1.0.1
 ---
 
 # Recommend a Tikner setup for this repository
@@ -24,29 +24,41 @@ The user applies a recommendation, or asks for it to be applied in a separate re
 
 ## Step 1: what is already set up
 
+Look at the repository's files first, without a command: `TIKNER.md`, `.tikner/` (its `skills/`, `commands/`,
+`agents/`, `plugins/` and `settings.json`) and `.mcp.json`.
+
+Then run these commands, **each on its own**, exactly as written: no `;`, `&&`, pipe or redirection (`2>/dev/null`,
+`2>&1`). A command written another way is asked for each time, and refused where nobody can answer.
+
 ```bash
-ls -la TIKNER.md .tikner/ .mcp.json 2>/dev/null
-ls .tikner/skills .tikner/commands .tikner/agents .tikner/plugins 2>/dev/null
-cat .tikner/settings.json 2>/dev/null
-tikner plugin list 2>/dev/null
-tikner mcp list 2>/dev/null
-tikner --help 2>/dev/null
+tikner plugin list
 ```
+
+```bash
+tikner mcp list
+```
+
+```bash
+tikner --help
+```
+
+When a command is not allowed in this run, go on without it and say which one you could not run.
 
 Note what is there: TIKNER.md and its `cost:` settings, the repository's skills, commands and agents, the plugins it
 declares in `.tikner/settings.json`, the MCP servers, and the commands this version of Tikner has.
 
 ## Step 2: what the repository is made of
 
-Look for the signals in `references/signals.md`. Read file names first, then only the lines you need. A large
-repository is sampled: its root, its infrastructure directories, its pipelines and its README. The main ones:
+Look for the signals in `references/signals.md`, in the repository's files, without a command. Read file names
+first, then only the lines you need. A large repository is sampled: its root, its infrastructure directories, its
+pipelines and its README. The main ones:
 
-```bash
-git ls-files '*.tf' '*.tfvars' '*.bicep' '*.hcl' 'Pulumi.yaml' 'cdk.json' 'Chart.yaml' 'kustomization.yaml' | head -50
-grep -rhoE 'source *= *"[^"]+"' --include='*.tf' . 2>/dev/null | sort | uniq -c | sort -rn | head -20
-ls .github/workflows .gitlab-ci.yml azure-pipelines.yml .pre-commit-config.yaml .tflint.hcl .checkov.yml 2>/dev/null
-grep -rlE 'atlassian\.net|jira|confluence|linear\.app|app\.asana\.com' README* CONTRIBUTING* .github/ 2>/dev/null | head
-```
+- infrastructure files: `*.tf`, `*.bicep`, `*.hcl`, `Pulumi.yaml`, `cdk.json`, `Chart.yaml`, `kustomization.yaml`;
+- in the Terraform: `required_providers`, `provider`, `backend` and `module` blocks;
+- pipelines and checks: `.github/workflows/`, `.gitlab-ci.yml`, `azure-pipelines.yml`, `.pre-commit-config.yaml`,
+  `.tflint.hcl`, `.checkov.yml`;
+- links to trackers and wikis (`atlassian.net`, `linear.app`, `app.asana.com`) in the README, `CONTRIBUTING` and
+  `.github/`.
 
 Never open a secret to look at it: a `.tfstate`, a `.tfvars`, a `.env` or a key file is a signal by its name only.
 
