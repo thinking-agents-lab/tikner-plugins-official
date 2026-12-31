@@ -1,7 +1,7 @@
 {
   "name": "tikner-code-setup",
   "description": "Looks at a repository and recommends the plugins, MCP servers, skills, hooks, TIKNER.md lines and settings that fit it. Read only.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "author": {
     "name": "Thinking Agents Lab, PCP",
     "email": "support@thinkingagentslab.com"
